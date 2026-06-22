@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Melbourne Pro Plumbing | Licensed Emergency Plumbers Melbourne</title>
+<meta name="description" content="Melbourne's most trusted plumbing company. Emergency plumbing, blocked drains, hot water systems. 60-minute response guaranteed. Call now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0a0f1e;
+    --navy-mid: #0d1526;
+    --navy-light: #111d35;
+    --blue: #00a8ff;
+    --blue-dim: #0080cc;
+    --blue-glow: rgba(0,168,255,0.15);
+    --blue-glow-strong: rgba(0,168,255,0.35);
+    --white: #ffffff;
+    --white-70: rgba(255,255,255,0.7);
+    --white-40: rgba(255,255,255,0.4);
+    --white-10: rgba(255,255,255,0.1);
+    --white-5: rgba(255,255,255,0.05);
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --font-head: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  /* ── DEFAULT CURSOR ── */
+  * { cursor: default !important; }
+  a, button { cursor: pointer !important; }
+
+  /* ── NAVBAR ── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 5%;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 42px; height: 42px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text { font-family: var(--font-head); font-size: 22px; color: var(--white); letter-spacing: 1px; line-height: 1; }
+  .nav-logo-text span { color: var(--blue); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-phone {
+    color: var(--white-70); font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-phone:hover { color: var(--blue); }
+  .nav-phone strong { color: var(--white); }
+  .btn-nav {
+    background: var(--blue);
+    color: var(--white);
+    border: none; border-radius: 8px;
+    padding: 11px 22px;
+    font-family: var(--font-body); font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .btn-nav::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.12);
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .btn-nav:hover::before { transform: translateX(0); }
+  .btn-nav:hover { box-shadow: 0 0 24px rgba(0,168,255,0.5); transform: translateY(-1px); }
+  .btn-nav-book {
+    background: transparent;
+    border: 1.5px solid var(--blue);
+    color: var(--blue);
+  }
+  .btn-nav-book:hover { background: var(--blue); color: var(--white); }
+  .nav-hamburger { display: none; background: none; border: none; flex-direction: column; gap: 5px; }
+  .nav-hamburger span { display: block; width: 26px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; width: 100%; height: 100vh; min-height: 640px;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  #hero-canvas {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(135deg, rgba(10,15,30,0.82) 0%, rgba(10,15,30,0.55) 50%, rgba(10,15,30,0.75) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 6%;
+    max-width: 860px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-glow);
+    border: 1px solid rgba(0,168,255,0.3);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--blue); border-radius: 50%; animation: pulse-dot 2s infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+  .hero-h1 {
+    font-family: var(--font-head);
+    font-size: clamp(54px, 8.5vw, 110px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-h1 span { color: var(--blue); }
+  .hero-sub {
+    font-size: clamp(17px, 2.2vw, 22px);
+    color: var(--white-70);
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 44px;
+    max-width: 520px;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 600; }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    border: none; border-radius: 10px;
+    padding: 17px 34px;
+    font-family: var(--font-body); font-size: 16px; font-weight: 700;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { box-shadow: 0 0 40px rgba(0,168,255,0.6), 0 8px 32px rgba(0,168,255,0.3); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 17px 34px;
+    font-family: var(--font-body); font-size: 16px; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); box-shadow: 0 0 24px rgba(0,168,255,0.2); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.6;
+  }
+  .hero-scroll span { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--white-70); }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--blue), transparent); animation: scroll-drop 2s infinite; }
+  @keyframes scroll-drop { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+
+  /* ── TRUST BAR ── */
+  #trust {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 22px 0;
+    overflow: hidden;
+  }
+  .trust-track { display: flex; white-space: nowrap; }
+  .trust-inner {
+    display: flex; align-items: center; gap: 0;
+    animation: trust-scroll 22s linear infinite;
+  }
+  @keyframes trust-scroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .trust-item {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 0 48px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--white-70);
+    white-space: nowrap;
+  }
+  .trust-item span.check { color: var(--blue); font-size: 16px; }
+  .trust-sep { color: var(--glass-border); font-size: 20px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 120px 6%; }
+  .section-label {
+    font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.0; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .section-title span { color: var(--blue); }
+  .section-sub { font-size: 17px; color: var(--white-70); line-height: 1.65; max-width: 580px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy); }
+  .services-header { text-align: center; margin-bottom: 70px; }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px 36px;
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1),
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    inset: 0; border-radius: 20px;
+    background: radial-gradient(circle at 50% 0%, rgba(0,168,255,0.12), transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { transform: translateY(-8px); border-color: rgba(0,168,255,0.4); box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 40px rgba(0,168,255,0.15); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 58px; height: 58px;
+    background: var(--blue-glow);
+    border: 1px solid rgba(0,168,255,0.25);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 24px;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon { background: rgba(0,168,255,0.2); box-shadow: 0 0 24px rgba(0,168,255,0.3); }
+  .service-title { font-family: var(--font-head); font-size: 26px; letter-spacing: 1px; color: var(--white); margin-bottom: 12px; }
+  .service-desc { font-size: 14px; color: var(--white-70); line-height: 1.7; margin-bottom: 28px; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--blue); font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .service-link:hover { gap: 14px; }
+  .service-card-corner {
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: linear-gradient(225deg, rgba(0,168,255,0.08), transparent);
+    border-radius: 0 20px 0 80px;
+  }
+
+  /* ── WHY CHOOSE US ── */
+  #why {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .why-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .stat-block { position: relative; }
+  .stat-number {
+    font-family: var(--font-head);
+    font-size: clamp(52px, 6vw, 80px);
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .stat-number .stat-accent { color: var(--blue); }
+  .stat-label { font-size: 14px; color: var(--white-70); margin-top: 6px; font-weight: 500; }
+  .stat-line { width: 32px; height: 2px; background: var(--blue); margin-top: 12px; }
+  .why-right {}
+  .why-points { display: flex; flex-direction: column; gap: 28px; margin-top: 32px; }
+  .why-point { display: flex; gap: 18px; align-items: flex-start; }
+  .why-point-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--blue-glow);
+    border: 1px solid rgba(0,168,255,0.25);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .why-point-text h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+  .why-point-text p { font-size: 14px; color: var(--white-70); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #howitworks { background: var(--navy); }
+  .how-header { text-align: center; margin-bottom: 80px; }
+  .how-header .section-sub { margin: 0 auto; }
+  .how-steps {
+    display: flex; align-items: flex-start; justify-content: center;
+    gap: 0; max-width: 960px; margin: 0 auto;
+    position: relative;
+  }
+  .how-step { flex: 1; text-align: center; padding: 0 20px; position: relative; }
+  .how-connector {
+    flex: 0 0 80px;
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 38px;
+  }
+  .how-connector-line {
+    height: 2px; width: 100%;
+    background: linear-gradient(to right, var(--blue), rgba(0,168,255,0.2));
+    position: relative;
+    overflow: visible;
+  }
+  .how-connector-line::after {
+    content: '';
+    position: absolute; right: -6px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 8px solid rgba(0,168,255,0.5);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+  .how-step-num {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--blue-glow);
+    border: 2px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: var(--font-head); font-size: 30px; color: var(--blue);
+    position: relative;
+    box-shadow: 0 0 30px rgba(0,168,255,0.2);
+  }
+  .how-step-icon { font-size: 28px; }
+  .how-step h3 { font-family: var(--font-head); font-size: 24px; letter-spacing: 1px; color: var(--white); margin-bottom: 12px; }
+  .how-step p { font-size: 14px; color: var(--white-70); line-height: 1.7; }
+  .how-step-tag {
+    display: inline-block;
+    background: var(--blue-glow);
+    border: 1px solid rgba(0,168,255,0.2);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px; font-weight: 700; color: var(--blue);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .reviews-header { text-align: center; margin-bottom: 70px; }
+  .reviews-header .section-sub { margin: 0 auto; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; max-width: 1200px; margin: 0 auto;
+  }
+  .review-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 36px;
+    backdrop-filter: blur(12px);
+    position: relative; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1),
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+  }
+  .review-card:hover { transform: translateY(-6px); border-color: rgba(0,168,255,0.3); box-shadow: 0 20px 50px rgba(0,0,0,0.35), 0 0 30px rgba(0,168,255,0.1); }
+  .review-stars { color: #FFB800; font-size: 16px; letter-spacing: 2px; margin-bottom: 18px; }
+  .review-text { font-size: 15px; color: var(--white-70); line-height: 1.75; margin-bottom: 28px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 14px; }
+  .review-avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; font-family: var(--font-head);
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .review-info h4 { font-size: 15px; font-weight: 700; color: var(--white); }
+  .review-info p { font-size: 12px; color: var(--white-40); margin-top: 2px; }
+  .review-google { position: absolute; top: 24px; right: 24px; width: 28px; height: 28px; }
+  .review-google svg { width: 28px; height: 28px; }
+
+  /* ── SERVICE AREAS ── */
+  #areas { background: var(--navy); }
+  .areas-header { text-align: center; margin-bottom: 60px; }
+  .areas-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; max-width: 900px; margin: 0 auto;
+  }
+  .area-pill {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 14px; font-weight: 600; color: var(--white-70);
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .area-pill:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-glow); transform: translateY(-3px); }
+  .area-pill::before { content: '📍'; font-size: 12px; }
+
+  /* ── FINAL CTA ── */
+  #cta {
+    background: linear-gradient(135deg, #071020 0%, #0a1a35 50%, #0a0f1e 100%);
+    border-top: 1px solid var(--glass-border);
+    position: relative; overflow: hidden;
+    padding: 120px 6%;
+  }
+  #cta::before {
+    content: ''; position: absolute;
+    top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,168,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; position: relative; z-index: 1;
+  }
+  .cta-left {}
+  .cta-urgency {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,80,80,0.1);
+    border: 1px solid rgba(255,80,80,0.3);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #ff6b6b; margin-bottom: 24px;
+  }
+  .cta-urgency-dot { width: 7px; height: 7px; background: #ff6b6b; border-radius: 50%; animation: pulse-dot 1.5s infinite; }
+  .cta-left h2 {
+    font-family: var(--font-head);
+    font-size: clamp(38px,5vw,66px);
+    line-height: 1.0; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 24px;
+  }
+  .cta-left h2 span { color: var(--blue); }
+  .cta-left p { font-size: 16px; color: var(--white-70); line-height: 1.7; margin-bottom: 36px; }
+  .cta-phone-btn {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--blue);
+    color: var(--white);
+    text-decoration: none; border-radius: 14px;
+    padding: 20px 36px;
+    font-family: var(--font-body); font-weight: 700; font-size: 18px;
+    transition: all 0.3s;
+  }
+  .cta-phone-btn:hover { box-shadow: 0 0 50px rgba(0,168,255,0.6), 0 10px 40px rgba(0,168,255,0.35); transform: translateY(-3px); }
+  .cta-phone-icon { font-size: 24px; animation: ring-phone 3s infinite; }
+  @keyframes ring-phone { 0%,100%{transform:rotate(0)} 10%{transform:rotate(-15deg)} 20%{transform:rotate(15deg)} 30%{transform:rotate(-10deg)} 40%{transform:rotate(10deg)} 50%{transform:rotate(0)} }
+  .cta-form {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 16px;
+    backdrop-filter: blur(16px);
+    min-height: 500px;
+    display: flex;
+    align-items: stretch;
+  }
+  .cta-form iframe { flex: 1; min-height: 465px; border-radius: 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060a14;
+    border-top: 2px solid var(--blue);
+    padding: 80px 6% 40px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px; margin-bottom: 64px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; margin-bottom: 20px;
+  }
+  .footer-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--blue); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .footer-logo-text { font-family: var(--font-head); font-size: 22px; color: var(--white); letter-spacing: 1px; line-height: 1; }
+  .footer-logo-text span { color: var(--blue); }
+  .footer-brand-desc { font-size: 14px; color: var(--white-70); line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
+  .footer-contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .footer-contact-item span { font-size: 16px; }
+  .footer-contact-item a { font-size: 14px; color: var(--white-70); text-decoration: none; transition: color 0.2s; }
+  .footer-contact-item a:hover { color: var(--blue); }
+  .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: 14px; color: var(--white-70); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--white-40); }
+  .footer-licenses { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-licenses span { font-size: 12px; color: var(--white-40); }
+  .footer-licenses span strong { color: var(--white-70); }
+
+  /* ── REVEAL ANIMATIONS ── */
+  /* Initial states owned entirely by GSAP — no opacity/transform here.
+     will-change is applied by GSAP's onStart, not blanket via CSS. */
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(10,15,30,0.97);
+    z-index: 999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 36px;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    backdrop-filter: blur(20px);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a { font-family: var(--font-head); font-size: 42px; color: var(--white); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; }
+  .mobile-menu a:hover { color: var(--blue); }
+  .mobile-close { position: absolute; top: 24px; right: 6%; background: none; border: none; color: var(--white); font-size: 32px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 900px) {
+    section { padding: 90px 5%; }
+    .why-inner { grid-template-columns: 1fr; gap: 50px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 50px; }
+    .how-steps { flex-direction: column; align-items: center; }
+    .how-connector { display: none; }
+    .areas-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nav-phone { display: none; }
+    .nav-hamburger { display: flex; }
+    .btn-nav.desktop-only { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .why-stats { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .areas-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+  }
+  @media (max-width: 480px) {
+    .areas-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#services">Services</a>
+  <a href="#why">About</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#areas">Areas</a>
+  <a href="#cta">Get a Quote</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🔧</div>
+    <div>
+      <div class="nav-logo-text">Melbourne<span>Pro</span></div>
+      <div style="font-size:10px;color:var(--white-40);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Plumbing</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <a href="tel:0391234567" class="nav-phone"><strong>📞 (03) 9123 4567</strong> &nbsp;— 24/7 Emergency</a>
+    <a href="#cta" class="btn-nav desktop-only">Get Free Quote</a>
+    <a href="https://api.velxodigital.com/widget/booking/lBEWlefEyOO3ndsBKMPn" target="_blank" rel="noopener noreferrer" class="btn-nav btn-nav-book desktop-only">📅 Book Now</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Available 24/7 — No Call-Out Fee</div>
+    <h1 class="hero-h1">Melbourne's<br><span>Most Trusted</span><br>Plumbers</h1>
+    <p class="hero-sub">We respond in under <strong>60 minutes</strong> — guaranteed. Licensed, insured, and serving all Melbourne suburbs since 2009.</p>
+    <div class="hero-ctas">
+      <a href="#cta" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+        Get Free Quote
+      </a>
+      <a href="tel:0391234567" class="btn-secondary">
+        📞 Call Now: (03) 9123 4567
+      </a>
+      <a href="https://api.velxodigital.com/widget/booking/lBEWlefEyOO3ndsBKMPn" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        📅 Book Now
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div id="trust">
+  <div class="trust-track">
+    <div class="trust-inner" id="trustInner">
+      <div class="trust-item"><span class="check">✓</span> Licensed &amp; Insured</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> Same Day Service</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 15+ Years Experience</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 2,400+ Jobs Completed</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 4.9★ Google Rating</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> No Fix, No Fee</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> Upfront Pricing</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> Licensed &amp; Insured</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> Same Day Service</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 15+ Years Experience</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 2,400+ Jobs Completed</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> 4.9★ Google Rating</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> No Fix, No Fee</div>
+      <div class="trust-item trust-sep">|</div>
+      <div class="trust-item"><span class="check">✓</span> Upfront Pricing</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Expert Plumbing<br><span>Services</span></h2>
+    <p class="section-sub">From emergency callouts to full bathroom renovations — we handle every plumbing challenge with precision and care.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🚨</div>
+      <div class="service-title">Emergency Plumbing</div>
+      <p class="service-desc">Burst pipes, flooding, major leaks — we're on call 24/7, 365 days a year. Guaranteed 60-minute response across Melbourne.</p>
+      <a href="#cta" class="service-link">Get Help Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🚿</div>
+      <div class="service-title">Blocked Drains</div>
+      <p class="service-desc">Stubborn blockages cleared fast using high-pressure water jetting and CCTV drain cameras to find the root cause.</p>
+      <a href="#cta" class="service-link">Book Now →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🔥</div>
+      <div class="service-title">Hot Water Systems</div>
+      <p class="service-desc">Installation, repairs, and replacements for all brands. Gas, electric, solar, and heat pump systems. Same-day service available.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🔍</div>
+      <div class="service-title">Leak Detection</div>
+      <p class="service-desc">Non-invasive leak detection using thermal imaging and acoustic technology. Find hidden leaks without unnecessary digging.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🛁</div>
+      <div class="service-title">Bathroom Renovations</div>
+      <p class="service-desc">Complete bathroom makeovers. We handle all plumbing rough-in, fixtures, tapware, and waterproofing to council standards.</p>
+      <a href="#cta" class="service-link">Get a Quote →</a>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-card-corner"></div>
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Gas Fitting</div>
+      <p class="service-desc">Licensed gas fitters for appliance installation, gas leak detection, and full gas line installations. Safety-certified work.</p>
+      <a href="#cta" class="service-link">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="why-stats">
+      <div class="stat-block reveal-scale">
+        <div class="stat-number"><span class="counter" data-target="15">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">Years in Business</div>
+        <div class="stat-line"></div>
+      </div>
+      <div class="stat-block reveal-scale">
+        <div class="stat-number"><span class="counter" data-target="2400">0</span><span class="stat-accent">+</span></div>
+        <div class="stat-label">Jobs Completed</div>
+        <div class="stat-line"></div>
+      </div>
+      <div class="stat-block reveal-scale">
+        <div class="stat-number"><span class="counter" data-target="60">0</span><span class="stat-accent"> Min</span></div>
+        <div class="stat-label">Avg Response Time</div>
+        <div class="stat-line"></div>
+      </div>
+      <div class="stat-block reveal-scale">
+        <div class="stat-number"><span class="counter" data-target="4.9" data-from="4.0" data-decimal="1">4.0</span><span class="stat-accent">★</span></div>
+        <div class="stat-label">Google Rating</div>
+        <div class="stat-line"></div>
+      </div>
+    </div>
+    <div class="why-right reveal-right">
+      <div class="section-label">Why Melbourne Trusts Us</div>
+      <h2 class="section-title" style="font-size:clamp(34px,4vw,54px)">Built on<br><span>Results</span></h2>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-point-icon">⚡</div>
+          <div class="why-point-text">
+            <h4>60-Minute Response Guarantee</h4>
+            <p>We track every callout. If we don't arrive within 60 minutes, your first hour of labor is free — no questions asked.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">💰</div>
+          <div class="why-point-text">
+            <h4>Upfront, Fixed Pricing</h4>
+            <p>You'll know the full cost before we start. No surprise add-ons, no hidden charges. What we quote is what you pay.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">🏆</div>
+          <div class="why-point-text">
+            <h4>Master Licensed Plumbers</h4>
+            <p>Every job is completed by a fully licensed plumber — not an apprentice. License No. VIC-PLM-28471.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-point-icon">🛡️</div>
+          <div class="why-point-text">
+            <h4>Lifetime Workmanship Warranty</h4>
+            <p>We stand behind every job with a lifetime warranty on workmanship. If it fails, we fix it — free.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="howitworks">
+  <div class="how-header reveal">
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <p class="section-sub">Getting your plumbing sorted is simple. Three steps, zero stress.</p>
+  </div>
+  <div class="how-steps">
+    <div class="how-step reveal">
+      <div class="how-step-num"><span class="how-step-icon">📞</span></div>
+      <div class="how-step-tag">Step 01</div>
+      <h3>Call or Message Us</h3>
+      <p>Call, text, or fill out our form. We'll confirm your booking in minutes and give you a fixed upfront price — no surprises.</p>
+    </div>
+    <div class="how-connector">
+      <div class="how-connector-line"></div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-step-num"><span class="how-step-icon">🚐</span></div>
+      <div class="how-step-tag">Step 02</div>
+      <h3>We Arrive Fast</h3>
+      <p>Our fully stocked vans are GPS-tracked across Melbourne. We arrive within 60 minutes, ready to work — tools in hand.</p>
+    </div>
+    <div class="how-connector">
+      <div class="how-connector-line"></div>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-step-num"><span class="how-step-icon">✅</span></div>
+      <div class="how-step-tag">Step 03</div>
+      <h3>Problem Solved, Guaranteed</h3>
+      <p>We fix the issue properly the first time. You get a full report, invoice, and lifetime workmanship warranty on the spot.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What Melbourne<br><span>Says About Us</span></h2>
+    <p class="section-sub">Over 580 verified Google reviews. Real customers, real results.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Had a burst pipe at 11pm and they arrived within 45 minutes. The plumber was professional, explained everything clearly, and had it fixed before midnight. Pricing was fair and exactly as quoted. Genuinely impressed."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">SB</div>
+        <div class="review-info">
+          <h4>Sarah B.</h4>
+          <p>South Yarra · 3 weeks ago</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Used Melbourne Pro for a full bathroom renovation. The whole project was managed perfectly — on time, on budget. The quality of the plumbing work is outstanding. Our bathroom looks incredible and everything works flawlessly."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">MK</div>
+        <div class="review-info">
+          <h4>Michael K.</h4>
+          <p>Richmond · 1 month ago</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Our hot water system died on a Sunday morning. Called Melbourne Pro, they were here in 40 minutes with a replacement unit. New system installed and running by lunchtime. Can't ask for better service than that."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">JL</div>
+        <div class="review-info">
+          <h4>Jessica L.</h4>
+          <p>Carlton · 2 months ago</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Blocked drain that two other plumbers couldn't fix. Melbourne Pro used a CCTV camera, found a collapsed section in the pipe, and sorted it in one visit. Explained everything with photos. Absolutely professional."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">DP</div>
+        <div class="review-info">
+          <h4>David P.</h4>
+          <p>Fitzroy · 6 weeks ago</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Gas leak detected at 7am. Called these guys and they were at my door in 35 minutes. Made the property safe, found the faulty connection, and replaced it before 10am. Incredibly calm and reassuring throughout."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#fa709a,#fee140)">AT</div>
+        <div class="review-info">
+          <h4>Amanda T.</h4>
+          <p>Toorak · 5 weeks ago</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <svg class="review-google" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M44 20H24v8h11.5C34.4 33 29.7 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11.1 0 20-8.9 20-20 0-1.3-.1-2.7-.3-4h.3z" fill="#4285F4"/><path d="M6.3 14.7l7 5.1C15.1 16.2 19.2 13 24 13c3 0 5.7 1.1 7.8 2.9L38 9.6C34.5 6.4 29.5 4 24 4c-7.6 0-14.2 4.4-17.7 10.7z" fill="#EA4335"/><path d="M24 44c5.5 0 10.5-2 14.1-5.3L31.5 33C29.5 34.6 27 35.7 24 36c-5.7 0-10.4-3.1-11.5-8H4.1C7.6 37.9 15.2 44 24 44z" fill="#34A853"/><path d="M43.6 20H24v8h11.5c-.5 2.5-2 4.7-4 6.3l6.6 5.7C42 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" fill="#FBBC05"/></svg>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Used them for a full kitchen replumb when we renovated. They coordinated brilliantly with our builder, showed up exactly when scheduled, and the work passed council inspection first time. Highly recommend."</p>
+      <div class="review-author">
+        <div class="review-avatar" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb)">RW</div>
+        <div class="review-info">
+          <h4>Robert W.</h4>
+          <p>Brighton · 2 months ago</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section id="areas">
+  <div class="areas-header reveal">
+    <div class="section-label">Coverage</div>
+    <h2 class="section-title">We Serve All<br><span>Melbourne</span></h2>
+    <p class="section-sub" style="margin:0 auto">Our fleet of vans is stationed across the metro area for the fastest possible response time.</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-pill reveal">CBD</div>
+    <div class="area-pill reveal">Southbank</div>
+    <div class="area-pill reveal">St Kilda</div>
+    <div class="area-pill reveal">Richmond</div>
+    <div class="area-pill reveal">Fitzroy</div>
+    <div class="area-pill reveal">Carlton</div>
+    <div class="area-pill reveal">Docklands</div>
+    <div class="area-pill reveal">South Yarra</div>
+    <div class="area-pill reveal">Prahran</div>
+    <div class="area-pill reveal">Toorak</div>
+    <div class="area-pill reveal">Brighton</div>
+    <div class="area-pill reveal">Hawthorn</div>
+    <div class="area-pill reveal">Collingwood</div>
+    <div class="area-pill reveal">Port Melbourne</div>
+    <div class="area-pill reveal">Elwood</div>
+    <div class="area-pill reveal">Camberwell</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-left reveal-left">
+      <div class="cta-urgency"><span class="cta-urgency-dot"></span>Emergency Response Active</div>
+      <h2>Plumbing Emergency?<br>We're Ready<br><span>Right Now.</span></h2>
+      <p>Don't wait for a small problem to become a costly disaster. Our team is on call right now, ready to be at your door in under 60 minutes.</p>
+      <a href="tel:0391234567" class="cta-phone-btn">
+        <span class="cta-phone-icon">📞</span>
+        Call (03) 9123 4567
+      </a>
+    </div>
+    <div class="cta-form reveal-right">
+      <iframe
+        src="https://api.velxodigital.com/widget/form/UGBddk5N6FzhuPPggnLY"
+        style="width:100%;height:100%;border:none;border-radius:8px"
+        id="inline-UGBddk5N6FzhuPPggnLY"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Melbourne Pro Plumbing"
+        data-height="465"
+        data-layout-iframe-id="inline-UGBddk5N6FzhuPPggnLY"
+        data-form-id="UGBddk5N6FzhuPPggnLY"
+        title="Melbourne Pro Plumbing">
+      </iframe>
+      <script src="https://api.velxodigital.com/js/form_embed.js"></script>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">🔧</div>
+        <div>
+          <div class="footer-logo-text">Melbourne<span>Pro</span></div>
+          <div style="font-size:10px;color:var(--white-40);letter-spacing:2px;text-transform:uppercase;margin-top:2px">Plumbing</div>
+        </div>
+      </a>
+      <p class="footer-brand-desc">Melbourne's most trusted plumbing company since 2009. Licensed, insured, and committed to quality workmanship on every single job.</p>
+      <div class="footer-contact-item"><span>📞</span><a href="tel:0391234567">(03) 9123 4567 — 24/7 Emergency</a></div>
+      <div class="footer-contact-item"><span>📧</span><a href="mailto:hello@melbournepro.com.au">hello@melbournepro.com.au</a></div>
+      <div class="footer-contact-item"><span>📍</span><a href="#">Serving All Melbourne Suburbs</a></div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Emergency Plumbing</a></li>
+        <li><a href="#services">Blocked Drains</a></li>
+        <li><a href="#services">Hot Water Systems</a></li>
+        <li><a href="#services">Leak Detection</a></li>
+        <li><a href="#services">Bathroom Renovations</a></li>
+        <li><a href="#services">Gas Fitting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service Areas</h4>
+      <ul>
+        <li><a href="#areas">Melbourne CBD</a></li>
+        <li><a href="#areas">South Yarra</a></li>
+        <li><a href="#areas">Richmond</a></li>
+        <li><a href="#areas">St Kilda</a></li>
+        <li><a href="#areas">Carlton</a></li>
+        <li><a href="#areas">Fitzroy</a></li>
+        <li><a href="#areas">Brighton</a></li>
+        <li><a href="#areas">Hawthorn</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#howitworks">How It Works</a></li>
+        <li><a href="#cta">Get a Quote</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Melbourne Pro Plumbing. All rights reserved. Designed with precision for Melbourne.</p>
+    <div class="footer-licenses">
+      <span><strong>ABN:</strong> 52 847 391 206</span>
+      <span><strong>Vic Plumbing Licence:</strong> VIC-PLM-28471</span>
+      <span><strong>Gas Fitting Licence:</strong> GF-VIC-10932</span>
+    </div>
+  </div>
+</footer>
+
+<!-- THREE.JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script>
+(function() {
+
+  /* ── NAVBAR ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── MOBILE MENU ── */
+  const hamburger = document.getElementById('navHamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* ── THREE.JS HERO PARTICLES ── */
+  const isMobile = window.innerWidth < 768;
+  const canvas = document.getElementById('hero-canvas');
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: !isMobile,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 5;
+
+  /* Particles — 60 on desktop, 20 on mobile */
+  const particleCount = isMobile ? 20 : 60;
+  const positions = new Float32Array(particleCount * 3);
+  const velocities = [];
+
+  for (let i = 0; i < particleCount; i++) {
+    positions[i * 3]     = (Math.random() - 0.5) * 20;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+    velocities.push({
+      x: (Math.random() - 0.5) * 0.003,
+      y: (Math.random() - 0.5) * 0.003 + 0.001,
+      z: (Math.random() - 0.5) * 0.002
+    });
+  }
+
+  const particleGeo = new THREE.BufferGeometry();
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const particleMat = new THREE.PointsMaterial({
+    color: 0x00a8ff,
+    size: 0.06,
+    transparent: true,
+    opacity: 0.7,
+    sizeAttenuation: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+
+  const particleSystem = new THREE.Points(particleGeo, particleMat);
+  scene.add(particleSystem);
+
+  /* Glowing orbs — 6 on desktop, 3 on mobile */
+  const orbData = [];
+  const orbGroup = new THREE.Group();
+  scene.add(orbGroup);
+  const orbCount = isMobile ? 3 : 6;
+
+  for (let i = 0; i < orbCount; i++) {
+    const size = Math.random() * 0.28 + 0.1;
+    const geo = new THREE.SphereGeometry(size, 12, 12);
+    const mat = new THREE.MeshBasicMaterial({
+      color: i % 3 === 0 ? 0x00a8ff : i % 3 === 1 ? 0x0066cc : 0x003f7f,
+      transparent: true,
+      opacity: Math.random() * 0.22 + 0.08,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 14,
+      (Math.random() - 0.5) * 8,
+      (Math.random() - 0.5) * 4 - 2
+    );
+    orbGroup.add(mesh);
+    orbData.push({
+      mesh,
+      speed: Math.random() * 0.3 + 0.1,
+      offset: Math.random() * Math.PI * 2,
+      drift: { x: (Math.random() - 0.5) * 0.002, y: (Math.random() - 0.5) * 0.001 }
+    });
+  }
+
+  /* Stream lines — desktop only */
+  if (!isMobile) {
+    const linesGroup = new THREE.Group();
+    scene.add(linesGroup);
+    for (let i = 0; i < 4; i++) {
+      const pts = [];
+      const sx = (Math.random() - 0.5) * 16;
+      const sy = (Math.random() - 0.5) * 10;
+      for (let j = 0; j < 20; j++) {
+        pts.push(new THREE.Vector3(sx + (Math.random() - 0.5) * 0.4, sy + j * 0.28, (Math.random() - 0.5) * 2 - 3));
+      }
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x00a8ff, transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending });
+      linesGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lineMat));
+    }
+  }
+
+  let threeScrollY = 0;
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('scroll', () => { threeScrollY = window.scrollY; }, { passive: true });
+  if (!isMobile) {
+    document.addEventListener('mousemove', e => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.8;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+    }, { passive: true });
+  }
+
+  /* Only animate while hero is visible */
+  let heroVisible = true;
+  const heroObs = new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }, { threshold: 0 });
+  heroObs.observe(canvas);
+
+  function animateScene() {
+    requestAnimationFrame(animateScene);
+    if (!heroVisible) return;
+    const t = performance.now() * 0.001;
+
+    const pos = particleGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+      pos[i * 3]     += velocities[i].x;
+      pos[i * 3 + 1] += velocities[i].y;
+      if (pos[i * 3 + 1] > 7)  pos[i * 3 + 1] = -7;
+      if (pos[i * 3]     > 11) pos[i * 3]     = -11;
+      if (pos[i * 3]     < -11) pos[i * 3]    = 11;
+    }
+    particleGeo.attributes.position.needsUpdate = true;
+
+    orbData.forEach(o => {
+      o.mesh.position.x += o.drift.x + Math.sin(t * o.speed + o.offset) * 0.002;
+      o.mesh.position.y += o.drift.y + Math.cos(t * o.speed * 0.7 + o.offset) * 0.002;
+      o.mesh.material.opacity = 0.08 + Math.sin(t * o.speed + o.offset) * 0.05;
+    });
+
+    if (!isMobile) {
+      camera.position.x += (mouseX - camera.position.x) * 0.03;
+      camera.position.y += (-mouseY - camera.position.y) * 0.03;
+      camera.position.y -= threeScrollY * 0.001;
+    }
+
+    particleSystem.rotation.y = t * 0.015;
+    renderer.render(scene, camera);
+  }
+  animateScene();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }, { passive: true });
+
+  /* ── GSAP SCROLL ANIMATIONS ── */
+  gsap.registerPlugin(ScrollTrigger);
+
+  const _mob  = window.innerWidth < 768;
+  const _dur  = _mob ? 0.5 : 0.8;
+  const _ease = 'power2.out';
+  const _st   = 'top 85%';
+  const _ta   = 'play none none none';
+
+  /* Shared factory — one consistent pattern for every section */
+  function sr(targets, trigger, extra) {
+    const els = gsap.utils.toArray(targets);
+    if (!els.length) return;
+    gsap.from(els, Object.assign({
+      opacity: 0,
+      y: 60,
+      duration: _dur,
+      ease: _ease,
+      scrollTrigger: { trigger: trigger || els[0], start: _st, toggleActions: _ta }
+    }, extra || {}));
+  }
+
+  /* ── Hero entrance (no ScrollTrigger — fires on load) ── */
+  gsap.timeline({ delay: 0.25 })
+    .from('.hero-badge', { opacity: 0, y: 28, duration: 0.65, ease: _ease })
+    .from('.hero-h1',    { opacity: 0, y: 55, duration: 0.85, ease: _ease }, '-=0.35')
+    .from('.hero-sub',   { opacity: 0, y: 32, duration: 0.65, ease: _ease }, '-=0.45')
+    .from('.hero-ctas',  { opacity: 0, y: 22, duration: 0.55, ease: _ease }, '-=0.35')
+    .from('.hero-scroll',{ opacity: 0, duration: 0.5 }, '-=0.2');
+
+  /* Hero parallax — desktop only, reduce scroll jank on mobile */
+  if (!_mob) {
+    gsap.to('.hero-content', {
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.2 },
+      y: 130, opacity: 0.35
+    });
+    gsap.to('#hero-canvas', {
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 1.5 },
+      y: 70
+    });
+  }
+
+  /* ── Trust bar (already CSS animated, no GSAP needed) ── */
+
+  /* ── Services ── */
+  sr('.services-header', '.services-header');
+  sr('.service-card', '.services-grid', { stagger: 0.1 });
+
+  /* ── Why Choose Us ── */
+  gsap.from('.why-stats', {
+    opacity: 0, x: _mob ? 0 : -60, y: _mob ? 60 : 0,
+    duration: _dur, ease: _ease,
+    scrollTrigger: { trigger: '.why-inner', start: _st, toggleActions: _ta }
+  });
+  gsap.from('.why-right', {
+    opacity: 0, x: _mob ? 0 : 60, y: _mob ? 60 : 0,
+    duration: _dur, ease: _ease,
+    scrollTrigger: { trigger: '.why-inner', start: _st, toggleActions: _ta }
+  });
+  /* Stat blocks stagger after the container reveals */
+  sr('.stat-block', '.why-stats', { stagger: 0.12, delay: 0.15 });
+
+  /* ── How It Works ── */
+  sr('.how-header', '.how-header');
+  sr('.how-step',   '.how-steps', { stagger: 0.18 });
+  if (!_mob) {
+    gsap.from('.how-connector-line', {
+      scaleX: 0, transformOrigin: 'left center',
+      duration: 0.9, ease: _ease, stagger: 0.25,
+      scrollTrigger: { trigger: '.how-steps', start: _st, toggleActions: _ta }
+    });
+  }
+
+  /* ── Reviews ── */
+  sr('.reviews-header', '.reviews-header');
+  sr('.review-card',    '.reviews-grid', { stagger: 0.1 });
+
+  /* ── Service Areas ── */
+  sr('.areas-header', '.areas-header');
+  gsap.from('.area-pill', {
+    opacity: 0, y: 28, scale: 0.9,
+    duration: _mob ? 0.35 : 0.5, ease: _ease, stagger: 0.04,
+    scrollTrigger: { trigger: '.areas-grid', start: _st, toggleActions: _ta }
+  });
+
+  /* ── Final CTA ── */
+  gsap.from('.cta-left', {
+    opacity: 0, x: _mob ? 0 : -55, y: _mob ? 60 : 0,
+    duration: _dur, ease: _ease,
+    scrollTrigger: { trigger: '.cta-inner', start: _st, toggleActions: _ta }
+  });
+  gsap.from('.cta-form', {
+    opacity: 0, x: _mob ? 0 : 55, y: _mob ? 60 : 0,
+    duration: _dur, ease: _ease,
+    scrollTrigger: { trigger: '.cta-inner', start: _st, toggleActions: _ta }
+  });
+
+  /* Ensure all triggers recalculate after fonts + layout settle */
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+
+  /* ── ANIMATED COUNTERS ──
+     Triggered by ScrollTrigger (not IntersectionObserver) so they start
+     AFTER GSAP has already made the stat blocks visible, not while hidden. */
+  function animateCounter(el) {
+    const target    = parseFloat(el.getAttribute('data-target'));
+    const from      = parseFloat(el.getAttribute('data-from') || '0');
+    const isDecimal = el.hasAttribute('data-decimal');
+    const duration  = 2200;
+    const t0        = performance.now();
+    // Reset to start value before counting
+    el.textContent  = isDecimal ? from.toFixed(1) : Math.floor(from).toLocaleString();
+    (function tick(now) {
+      const p     = Math.min((now - t0) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);             // cubic ease-out
+      const value = from + (target - from) * eased;     // interpolate from → target
+      el.textContent = isDecimal
+        ? value.toFixed(1)
+        : Math.floor(value).toLocaleString();
+      if (p < 1) requestAnimationFrame(tick);
+    }(performance.now()));
+  }
+
+  /* Fire counters once the stat blocks are fully in view.
+     'top 75%' gives GSAP's 0.8s reveal a head-start so numbers
+     count up while blocks are already becoming visible. */
+  ScrollTrigger.create({
+    trigger : '.why-stats',
+    start   : 'top 75%',
+    once    : true,
+    onEnter() {
+      document.querySelectorAll('.counter').forEach(animateCounter);
+    }
+  });
+
+  /* ── BUTTON HOVER PULSE ── */
+  document.querySelectorAll('.btn-primary, .btn-nav, .cta-phone-btn').forEach(btn => {
+    btn.addEventListener('mouseenter', function() {
+      gsap.to(this, { scale: 1.03, duration: 0.2, ease: 'power2.out' });
+    });
+    btn.addEventListener('mouseleave', function() {
+      gsap.to(this, { scale: 1, duration: 0.3, ease: 'elastic.out(1,0.5)' });
+    });
+  });
+
+})();
+</script>
+
+<!-- GHL Chat Widget -->
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a349f921beacbb2732f57de"></script>
+</body>
+</html>
